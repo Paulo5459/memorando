@@ -71,7 +71,7 @@ def marcar_no_db(numero, usado):
 # --- FUNÇÃO PRINCIPAL FLET ---
 def main(page: ft.Page):
     if not DB_ENGINE:
-        page.add(ft.Text("Erro Crítico: Falha na conexão com o banco de dados.", color=ft.colors.RED, size=20))
+        page.add(ft.Text("Erro Crítico: Falha na conexão com o banco de dados.", color=ft.Colors.RED, size=20))
         page.update()
         return
 
@@ -90,11 +90,11 @@ def main(page: ft.Page):
         if numero not in usados:
             usados.add(numero)
             marcar_no_db(numero, usado=True)
-            e.control.bgcolor = ft.colors.RED
+            e.control.bgcolor = ft.Colors.RED
         else:
             usados.remove(numero)
             marcar_no_db(numero, usado=False)
-            e.control.bgcolor = ft.colors.BLUE_GREY_900
+            e.control.bgcolor = ft.Colors.BLUE_GREY_900
         
         page.update()
 
@@ -108,9 +108,9 @@ def main(page: ft.Page):
     )
 
     for numero in range(1, 201):
-        cor = ft.colors.RED if numero in usados else ft.colors.BLUE_GREY_900
+        cor = ft.Colors.RED if numero in usados else ft.Colors.BLUE_GREY_900
         bloco = ft.Container(
-            content=ft.Text(str(numero), size=16, color=ft.colors.WHITE),
+            content=ft.Text(str(numero), size=16, color=ft.Colors.WHITE),
             width=100,
             height=100,
             alignment=ft.alignment.center,
